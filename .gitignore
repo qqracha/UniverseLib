@@ -1,0 +1,9 @@
+node_modules/
+qa/
+dist/
+out/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+

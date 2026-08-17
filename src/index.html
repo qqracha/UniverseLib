@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniverseLib</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand" data-view="all" role="button" tabindex="0">
+        <div class="brand-mark"><img src="../assets/brand-mark.svg" alt=""></div>
+        <div><strong>Universe</strong><b>Lib</b></div>
+      </div>
+
+      <nav class="nav-section" aria-label="Библиотека">
+        <p class="nav-label">БИБЛИОТЕКА</p>
+        <button class="nav-item active" data-view="all"><span class="nav-icon">⌂</span>Все игры <em id="all-count">0</em></button>
+        <button class="nav-item" data-view="recent"><span class="nav-icon">◷</span>Недавние</button>
+        <button class="nav-item" data-view="favorites"><span class="nav-icon">♡</span>Избранное</button>
+      </nav>
+
+      <nav class="nav-section" aria-label="Источники">
+        <p class="nav-label">ИСТОЧНИКИ</p>
+        <button class="nav-item" data-view="steam"><span class="source-dot steam"></span>Steam</button>
+        <button class="nav-item" data-view="ubisoft"><span class="source-dot ubisoft"></span>Ubisoft</button>
+        <button class="nav-item" data-view="local"><span class="source-dot local"></span>Локальные</button>
+      </nav>
+
+      <nav class="nav-section tools" aria-label="Инструменты">
+        <p class="nav-label">ИНСТРУМЕНТЫ</p>
+        <button class="nav-item" data-view="review"><span class="nav-icon">◎</span>Найденные <em id="review-count">0</em></button>
+        <button class="nav-item accent" data-view="manual"><span class="nav-icon">＋</span>Игра не нашлась?</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Папки поиска</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="scan-mini">
+          <div><span id="scan-indicator"></span><strong id="scan-label">Готово к поиску</strong></div>
+          <small id="last-scan">Сканирование ещё не запускалось</small>
+        </div>
+        <button class="primary scan-button" id="scan-button">Сканировать</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="search-input" type="search" placeholder="Найти игру…" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="quick-add" title="Добавить игру">＋</button>
+          <button class="theme-button" id="theme-toggle" title="Сменить тему" aria-label="Сменить тему"><span>◐</span></button>
+        </div>
+      </header>
+
+      <section class="content-view" id="content-view"></section>
+    </main>
+  </div>
+
+  <div class="detail-backdrop hidden" id="detail-backdrop">
+    <article class="detail-panel" id="detail-panel"></article>
+  </div>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

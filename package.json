@@ -1,0 +1,46 @@
+{
+  "name": "universelib",
+  "version": "0.3.0",
+  "description": "UniverseLib — a local Windows game library for Steam, Ubisoft and portable games.",
+  "main": "src/main.js",
+  "author": "UniverseLib",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qqracha/UniverseLib.git"
+  },
+  "bugs": "https://github.com/qqracha/UniverseLib/issues",
+  "homepage": "https://github.com/qqracha/UniverseLib#readme",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/scanner.test.js",
+    "pack": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^43.4.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.universelib.library",
+    "productName": "UniverseLib",
+    "asar": true,
+    "directories": {
+      "output": "../../outputs/UniverseLib-build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "UniverseLib-${version}-portable.${ext}"
+    }
+  }
+}
